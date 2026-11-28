@@ -1,0 +1,6 @@
+[
+  { "file": "1-overview.jpg", "path": "#/", "viewport": { "width": 1280, "height": 800 } },
+  { "file": "2-filtered-ending.jpg", "path": "#/filter?category=Tech&minDiscount=30&sort=ending-soon", "viewport": { "width": 1280, "height": 800 } },
+  { "file": "3-compare-modal.jpg", "path": "#/compare/anc-headphones", "viewport": { "width": 1280, "height": 800 } },
+  { "file": "4-phone.jpg", "path": "#/", "viewport": { "width": 390, "height": 844 } }
+]

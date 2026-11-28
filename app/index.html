@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PriceLedger — Verified Black Friday &amp; Cyber Monday 2026 Deals</title>
+  <meta name="description" content="Hand-verified Black Friday and Cyber Monday 2026 deals in USD with honest deal verdicts, exact check timestamps, promo codes, and side-by-side comparisons." />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#/" aria-label="PriceLedger home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" width="28" height="28" fill="none">
+            <rect width="28" height="28" rx="7" fill="#14171C" />
+            <path d="M7 9.5h14M7 14h10M7 18.5h6" stroke="#FAF8F5" stroke-width="2.1" stroke-linecap="round" />
+            <circle cx="20" cy="18.5" r="3.4" fill="#D9381E" />
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <span class="brand-name">PriceLedger</span>
+          <span class="brand-sub">Black Friday &amp; Cyber Monday 2026 · USD</span>
+        </span>
+      </a>
+
+      <div class="header-meta">
+        <span class="audit-pill">
+          <span class="audit-dot" aria-hidden="true"></span>
+          Verified live · Nov 28, 2026 (UTC)
+        </span>
+        <button id="savedToggle" class="saved-btn" type="button" aria-pressed="false">
+          <svg viewBox="0 0 20 20" width="15" height="15" fill="none" aria-hidden="true">
+            <path d="M5 3.5h10a1 1 0 0 1 1 1v12.2l-6-3.7-6 3.7V4.5a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
+          </svg>
+          Shortlist <span id="savedCount" class="count-badge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-shell">
+    <section class="hero-strip" aria-label="Deal audit overview">
+      <div class="hero-copy">
+        <h1>Real Black Friday prices, audited store by store.</h1>
+        <p>Every listing was checked directly on the merchant's live USD storefront on <strong>28 Nov 2026</strong> and graded honestly—separating true lows from modest cuts and renewal traps.</p>
+      </div>
+      <div id="kpiGrid" class="kpi-grid" aria-live="polite"></div>
+    </section>
+
+    <section class="workbench" aria-label="Search and filter deals">
+      <div class="search-row">
+        <label class="search-field" for="searchInput">
+          <svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
+            <circle cx="9" cy="9" r="5.8" stroke="currentColor" stroke-width="1.8" />
+            <path d="m13.5 13.5 3.7 3.7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+          <input id="searchInput" type="search" placeholder="Search products, stores, or promo codes (e.g. Bose, Dyson, BLOCK-50)..." autocomplete="off" />
+          <button id="clearSearch" class="icon-clear" type="button" hidden aria-label="Clear search">&times;</button>
+        </label>
+
+        <div class="select-group">
+          <label class="control-select">
+            <span>Store</span>
+            <select id="storeFilter">
+              <option value="all">All stores</option>
+            </select>
+          </label>
+
+          <label class="control-select">
+            <span>Min discount</span>
+            <select id="discountFilter">
+              <option value="0">Any discount</option>
+              <option value="20">20%+ off</option>
+              <option value="30">30%+ off</option>
+              <option value="50">50%+ off</option>
+              <option value="70">70%+ off</option>
+            </select>
+          </label>
+
+          <label class="control-select">
+            <span>Sort by</span>
+            <select id="sortSelect">
+              <option value="featured">Best verified mix</option>
+              <option value="discount-desc">Biggest discount</option>
+              <option value="ending-soon">Ending soonest</option>
+              <option value="savings-desc">Most $ saved</option>
+              <option value="verdict-rank">Best verdict first</option>
+              <option value="price-asc">Lowest price</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <div id="categoryTabs" class="pill-row" role="tablist" aria-label="Categories"></div>
+        <div id="verdictPills" class="pill-row verdict-row" aria-label="Deal quality signal"></div>
+      </div>
+
+      <div class="compare-strip" aria-label="Head-to-head comparisons">
+        <span class="compare-label">Compare head-to-head:</span>
+        <div id="compareChips" class="compare-chips"></div>
+      </div>
+
+      <div class="results-bar">
+        <p id="resultsSummary" class="results-summary" aria-live="polite"></p>
+        <div class="results-actions">
+          <div id="activeChips" class="active-chips"></div>
+          <button id="resetFilters" class="reset-btn" type="button" hidden>Reset all</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="dealGrid" class="deal-grid" aria-label="Verified deals"></section>
+
+    <section id="emptyState" class="empty-state" hidden>
+      <h2>No deals match those filters</h2>
+      <p>Try widening the minimum discount, clearing your search query, or switching back to all categories.</p>
+      <button id="emptyReset" class="btn-primary" type="button">Show all deals</button>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>PriceLedger</strong> · Independent static deal tracker · Runs offline with zero external requests.
+      </div>
+      <div class="footer-legend">
+        <span><i class="dot dot-standout"></i> Standout Low</span>
+        <span><i class="dot dot-strong"></i> Strong Deal</span>
+        <span><i class="dot dot-caveat"></i> Watch Renewal</span>
+        <span><i class="dot dot-routine"></i> Modest Cut</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="modalBackdrop" class="modal-backdrop" hidden>
+    <div id="modalDialog" class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <h2 id="modalTitle"></h2>
+        <button id="modalClose" class="modal-close" type="button" aria-label="Close dialog">&times;</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
